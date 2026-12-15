@@ -50,6 +50,14 @@ Building [unixwin](https://github.com/unixwin) — AI-native shells and native U
 
 ---
 
+### Accounts
+
+All three are me:
+
+- **[@arookieofc](https://github.com/arookieofc)** — this profile; unixwin builder, collaborator on l0ng-ai/openidea
+- **[@ely-xilian](https://github.com/ely-xilian)** — main development account; member of ai-cqut, unixwin and EfficiencAI
+- **[@arookieofc-ai](https://github.com/arookieofc-ai)** — agent account for automated builds and experiments
+
 ### Elsewhere & Contact
 
 - **Reach me** — X [@arookieofc](https://x.com/arookieofc) · [unixwin.dev](https://unixwin.dev)
