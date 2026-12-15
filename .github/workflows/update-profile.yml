@@ -34,7 +34,7 @@ jobs:
       - name: Generate scoreboard
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USERS: arookieofc,ely-xilian,arookieofc-ai
+          GITHUB_USERS: arookieofc,arookieofc-dev,arookieofc-ai
           GITHUB_ORGS: unixwin
           OUTPUT_PATH: assets/scoreboard.svg
         run: python3 scripts/generate_scoreboard.py
