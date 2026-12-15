@@ -31,6 +31,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_readme.py
+      - name: Generate scoreboard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: arookieofc
+          GITHUB_ORGS: unixwin
+          OUTPUT_PATH: assets/scoreboard.svg
+        run: python3 scripts/generate_scoreboard.py
+      - name: Generate top languages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: arookieofc
+          OUTPUT_PATH: assets/top-languages.svg
+        run: python3 scripts/generate_top_languages.py
       - name: Commit and push if changed
         run: |
           if [ -z "$(git status --porcelain)" ]; then
