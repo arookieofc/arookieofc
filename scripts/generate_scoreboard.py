@@ -8,7 +8,7 @@ GitHub Scoreboard 生成器
 
 环境变量:
   GITHUB_TOKEN  必填。Actions 内直接用 secrets.GITHUB_TOKEN 即可
-  GITHUB_USERS  逗号分隔的本人账号，默认 arookieofc,ely-xilian,arookieofc-ai（合并统计，逐账号标注占比）
+  GITHUB_USERS  逗号分隔的本人账号，默认 arookieofc,arookieofc-dev,arookieofc-ai（合并统计，逐账号标注占比）
   GITHUB_ORGS   逗号分隔的组织名；默认 unixwin
   OUTPUT_PATH   输出文件名，默认 assets/scoreboard.svg
 
@@ -25,7 +25,7 @@ import time
 import urllib.request
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-GITHUB_USERS = [u.strip() for u in os.environ.get("GITHUB_USERS", "arookieofc,ely-xilian,arookieofc-ai").split(",") if u.strip()]
+GITHUB_USERS = [u.strip() for u in os.environ.get("GITHUB_USERS", "arookieofc,arookieofc-dev,arookieofc-ai").split(",") if u.strip()]
 GITHUB_ORGS = [o.strip() for o in os.environ.get("GITHUB_ORGS", "unixwin").split(",") if o.strip()]
 OUTPUT_PATH = os.environ.get("OUTPUT_PATH", "assets/scoreboard.svg")
 

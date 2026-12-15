@@ -26,10 +26,10 @@ Scoreboard merges my three accounts (stars deduplicated by repository):
 <!-- ACCOUNTS:START -->
 | Account | Commits | PRs | Issues | PR Reviews | Followers |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [@arookieofc](https://github.com/arookieofc) | 4,997 | 40 | 0 | 1 | 0 |
-| [@ely-xilian](https://github.com/ely-xilian) | 3,598 | 721 | 21 | 89 | 19 |
-| [@arookieofc-ai](https://github.com/arookieofc-ai) | 280 | 102 | 16 | 870 | 0 |
-| **Total** | **8,875** | **863** | **37** | **960** | **19** |
+| [@arookieofc](https://github.com/arookieofc) | 4,997 | 41 | 0 | 1 | 0 |
+| [@arookieofc-dev](https://github.com/arookieofc-dev) | 3,598 | 721 | 21 | 89 | 19 |
+| [@arookieofc-ai](https://github.com/arookieofc-ai) | 282 | 102 | 16 | 870 | 0 |
+| **Total** | **8,877** | **864** | **37** | **960** | **19** |
 <!-- ACCOUNTS:END -->
 
 ### Top Contributions
@@ -66,7 +66,7 @@ Scoreboard merges my three accounts (stars deduplicated by repository):
 All three are me:
 
 - **[@arookieofc](https://github.com/arookieofc)** — this profile; unixwin builder, collaborator on l0ng-ai/openidea
-- **[@ely-xilian](https://github.com/ely-xilian)** — main development account; member of ai-cqut, unixwin and EfficiencAI
+- **[@arookieofc-dev](https://github.com/arookieofc-dev)** — main development account; member of ai-cqut, unixwin and EfficiencAI
 - **[@arookieofc-ai](https://github.com/arookieofc-ai)** — agent account for automated builds and experiments
 
 ### Elsewhere & Contact
