@@ -17,7 +17,7 @@ Building [unixwin](https://github.com/unixwin) — AI-native shells and native U
 [![followers](https://img.shields.io/github/followers/arookieofc?style=flat&label=followers)](https://github.com/arookieofc)
 
 <p align="left">
-  <img src="./assets/scoreboard.svg?v=3" alt="GitHub Scoreboard" />
+  <img src="./assets/scoreboard.svg?cb=20261215b" alt="GitHub Scoreboard" />
   <img src="./assets/top-languages.svg" alt="Most Used Languages" />
 </p>
 
