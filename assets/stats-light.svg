@@ -1,0 +1,11 @@
+<svg width="460" height="172" viewBox="0 0 460 172" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Stats">
+<style>.t{font:600 18px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#15803D}.b{font:400 13px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#1E293B}.m{font:400 12px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#64748B}.v{font:600 13px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#1E293B}</style>
+<rect x="0.5" y="0.5" rx="12" width="459" height="171" fill="#F6FEF9" stroke="#BBF7D0"/>
+<text x="25" y="34" class="t">GitHub Stats</text>
+<circle cx="30" cy="58" r="3" fill="#16A34A"/><text x="44" y="62" class="b">Stars across unixwin</text><text x="318" y="62" text-anchor="end" class="v">685</text>
+<circle cx="30" cy="81" r="3" fill="#16A34A"/><text x="44" y="85" class="b">Commits (last year)</text><text x="318" y="85" text-anchor="end" class="v">3,312</text>
+<circle cx="30" cy="104" r="3" fill="#16A34A"/><text x="44" y="108" class="b">Total PRs</text><text x="318" y="108" text-anchor="end" class="v">39</text>
+<circle cx="30" cy="127" r="3" fill="#16A34A"/><text x="44" y="131" class="b">Commits to rubash</text><text x="318" y="131" text-anchor="end" class="v">1,636</text>
+<circle cx="30" cy="150" r="3" fill="#16A34A"/><text x="44" y="154" class="b">Contributed to (last year)</text><text x="318" y="154" text-anchor="end" class="v">11</text>
+<circle cx="388" cy="92" r="40" stroke="#BBF7D0" stroke-width="5"/><circle cx="388" cy="92" r="40" stroke="#16A34A" stroke-width="5" stroke-linecap="round" stroke-dasharray="226 252" transform="rotate(-90 388 92)"/><text x="388" y="92" text-anchor="middle" style="font:700 19px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#1E293B">3,360</text><text x="388" y="110" text-anchor="middle" class="m">contributions</text>
+</svg>
