@@ -1,5 +1,0 @@
-<svg width="738" height="120" viewBox="0 0 738 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="microsoft/coreutils">
-<style>.t{font:600 18px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#15803D}.b{font:400 13px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#1E293B}.m{font:400 12px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#64748B}.v{font:600 13px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Sans-Serif;fill:#1E293B}</style>
-<rect x="0.5" y="0.5" rx="12" width="737" height="119" fill="#F6FEF9" stroke="#BBF7D0"/>
-<text x="25" y="38" class="t">microsoft/coreutils</text><text x="25" y="66" class="b">Coreutils for Windows: Installer &amp; Packaging</text><circle cx="30" cy="94" r="6" fill="#dea584"/><text x="44" y="98" class="m">Rust</text><text x="130" y="98" class="m">5,444 stars</text><text x="220" y="98" class="m">122 forks</text><text x="310" y="98" class="m">3 commits</text>
-</svg>
