@@ -17,11 +17,20 @@ Building [unixwin](https://github.com/unixwin) — AI-native shells and native U
 [![followers](https://img.shields.io/github/followers/arookieofc?style=flat&label=followers)](https://github.com/arookieofc)
 
 <p align="left">
-  <img src="./assets/scoreboard.svg?v=2" alt="GitHub Scoreboard" />
+  <img src="./assets/scoreboard.svg?v=3" alt="GitHub Scoreboard" />
   <img src="./assets/top-languages.svg" alt="Most Used Languages" />
 </p>
 
-<sub>Scoreboard merges my three accounts (@arookieofc · @ely-xilian · @arookieofc-ai); the per-account breakdown is shown on the card, and stars are deduplicated by repository.</sub>
+Scoreboard merges my three accounts (stars deduplicated by repository):
+
+<!-- ACCOUNTS:START -->
+| Account | Commits | PRs | Issues | PR Reviews | Followers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [@arookieofc](https://github.com/arookieofc) | 4,997 | 40 | 0 | 1 | 0 |
+| [@ely-xilian](https://github.com/ely-xilian) | 3,598 | 721 | 21 | 89 | 19 |
+| [@arookieofc-ai](https://github.com/arookieofc-ai) | 280 | 102 | 16 | 870 | 0 |
+| **Total** | **8,875** | **863** | **37** | **960** | **19** |
+<!-- ACCOUNTS:END -->
 
 ### Top Contributions
 

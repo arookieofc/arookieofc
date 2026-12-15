@@ -277,15 +277,13 @@ def render_svg(stats, grade, percentile):
     collab_extra = f'{top_name} · {fmt(top_stars)}' if top_stars else "—"
     s = stats["stars"]
 
-    def breakdown(key):
-        return " · ".join(f'{a["login"]} {fmt(a[key])}' for a in stats["per_account"])
     rows = [
         ("star", "Total Stars", fmt(s["total"]), f'own {fmt(s["own"])} · org {fmt(s["org"])} · collab {fmt(s["collab"])}'),
-        ("commit", "Total Commits", fmt(stats["commits"]), breakdown("commits")),
-        ("pr", "Total PRs", fmt(stats["prs"]), breakdown("prs")),
-        ("issue", "Total Issues", fmt(stats["issues"]), breakdown("issues")),
-        ("pr", "PR Reviews", fmt(stats["reviews"]), breakdown("reviews")),
-        ("follower", "Followers", fmt(stats["followers"]), breakdown("followers")),
+        ("commit", "Total Commits", fmt(stats["commits"]), "all-time · 3 accounts"),
+        ("pr", "Total PRs", fmt(stats["prs"]), "all-time · 3 accounts"),
+        ("issue", "Total Issues", fmt(stats["issues"]), "all-time · 3 accounts"),
+        ("pr", "PR Reviews", fmt(stats["reviews"]), "last year · 3 accounts"),
+        ("follower", "Followers", fmt(stats["followers"]), ""),
         ("org", "Org Repos", fmt(stats["repos"]["org"]), esc(org_extra)),
         ("collab", "Collab Repos", fmt(stats["repos"]["collab"]), esc(collab_extra)),
     ]
@@ -293,7 +291,7 @@ def render_svg(stats, grade, percentile):
     row_h = 25
     pad_top = 44
     height = pad_top + len(rows) * row_h + 14
-    width = 620
+    width = 500
 
     # 列位: 图标 26 | 标签 50 | 补充说明 168 | 数值右对齐 356（右侧留出徽章圆环）
     row_svg = []
@@ -304,7 +302,7 @@ def render_svg(stats, grade, percentile):
         parts.append(f'<text x="50" y="{text_y}" fill="{TEXT}" font-size="14">{label}</text>')
         if extra:
             parts.append(f'<text x="168" y="{text_y}" fill="{SUBTLE}" font-size="10.5">{extra}</text>')
-        parts.append(f'<text x="476" y="{text_y}" fill="{VALUE}" font-size="14" font-weight="600" text-anchor="end">{value}</text>')
+        parts.append(f'<text x="356" y="{text_y}" fill="{VALUE}" font-size="14" font-weight="600" text-anchor="end">{value}</text>')
         row_svg.append("".join(parts))
 
     ring_r = 46
@@ -328,6 +326,25 @@ def render_svg(stats, grade, percentile):
     return svg
 
 
+def update_readme_table(stats, path="README.md"):
+    """逐账号占比写在卡片外的 README 表格里，不塞进图片。"""
+    if not os.path.exists(path):
+        return
+    lines = ["| Account | Commits | PRs | Issues | PR Reviews | Followers |",
+             "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for a in stats["per_account"]:
+        lines.append(f'| [@{a["login"]}](https://github.com/{a["login"]}) | {a["commits"]:,} | {a["prs"]:,} | {a["issues"]:,} | {a["reviews"]:,} | {a["followers"]:,} |')
+    lines.append(f'| **Total** | **{stats["commits"]:,}** | **{stats["prs"]:,}** | **{stats["issues"]:,}** | **{stats["reviews"]:,}** | **{stats["followers"]:,}** |')
+    table = "\n".join(lines)
+    with open(path, encoding="utf-8") as f:
+        readme = f.read()
+    new = re.sub(r"(<!-- ACCOUNTS:START -->\n).*?(\n?<!-- ACCOUNTS:END -->)",
+                 lambda m: m.group(1) + table + "\n<!-- ACCOUNTS:END -->", readme, flags=re.S)
+    if new != readme:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -341,6 +358,7 @@ def main():
     os.makedirs(os.path.dirname(OUTPUT_PATH) or ".", exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(svg)
+    update_readme_table(stats)
 
     print(f"[scoreboard] {OUTPUT_PATH} 生成完毕")
     print(json.dumps(
