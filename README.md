@@ -26,10 +26,10 @@ Scoreboard merges my three accounts (stars deduplicated by repository):
 <!-- ACCOUNTS:START -->
 | Account | Commits | PRs | Issues | PR Reviews | Followers |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [@arookieofc](https://github.com/arookieofc) | 4,997 | 41 | 0 | 1 | 0 |
+| [@arookieofc](https://github.com/arookieofc) | 4,999 | 41 | 0 | 1 | 0 |
 | [@arookieofc-dev](https://github.com/arookieofc-dev) | 3,598 | 721 | 21 | 89 | 19 |
-| [@arookieofc-ai](https://github.com/arookieofc-ai) | 282 | 102 | 16 | 870 | 0 |
-| **Total** | **8,877** | **864** | **37** | **960** | **19** |
+| [@arookieofc-ai](https://github.com/arookieofc-ai) | 281 | 102 | 16 | 870 | 0 |
+| **Total** | **8,878** | **864** | **37** | **960** | **19** |
 <!-- ACCOUNTS:END -->
 
 ### Top Contributions
