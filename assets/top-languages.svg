@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="168" viewBox="0 0 500 168" role="img" aria-label="arookieofc most used languages">
+  <defs>
+    <clipPath id="langbar"><rect x="30" y="52" width="440" height="8" rx="4"/></clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="499" height="167" rx="4.5" fill="#0E1223" stroke="#22C55E" stroke-opacity="0.6"/>
+  <text x="30" y="32" fill="#4ADE80" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Most Used Languages</text>
+  <rect x="30" y="52" width="440" height="8" rx="4" fill="#1E293B"/>
+  <g clip-path="url(#langbar)">
+    <rect x="30.00" y="52" width="265.68" height="8" fill="#dea584"/><rect x="295.68" y="52" width="138.99" height="8" fill="#3178c6"/><rect x="434.66" y="52" width="18.06" height="8" fill="#f34b7d"/><rect x="452.72" y="52" width="9.42" height="8" fill="#3572A5"/><rect x="462.14" y="52" width="4.01" height="8" fill="#563d7c"/><rect x="466.15" y="52" width="3.85" height="8" fill="#89e051"/>
+  </g>
+  <circle cx="30" cy="84" r="6" fill="#dea584"/><text x="44" y="88" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Rust 59.84%</text><circle cx="260" cy="84" r="6" fill="#3178c6"/><text x="274" y="88" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">TypeScript 31.30%</text><circle cx="30" cy="110" r="6" fill="#f34b7d"/><text x="44" y="114" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">C++ 4.07%</text><circle cx="260" cy="110" r="6" fill="#3572A5"/><text x="274" y="114" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Python 2.12%</text><circle cx="30" cy="136" r="6" fill="#563d7c"/><text x="44" y="140" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">CSS 0.90%</text><circle cx="260" cy="136" r="6" fill="#89e051"/><text x="274" y="140" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Shell 0.87%</text>
+</svg>

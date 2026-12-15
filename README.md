@@ -12,20 +12,13 @@ Building [unixwin](https://github.com/unixwin) — AI-native shells and native U
   </samp>
 </p>
 
+[![star · owner/admin](https://img.shields.io/github/stars/arookieofc?affiliations=OWNER&label=star%20%C2%B7%20owner%2Fadmin&color=fe7d37)](https://github.com/arookieofc)
+[![star · collaborator](https://img.shields.io/github/stars/arookieofc?affiliations=COLLABORATOR&label=star%20%C2%B7%20collaborator&color=a371f7)](https://github.com/arookieofc)
+[![followers](https://img.shields.io/github/followers/arookieofc?style=flat&label=followers)](https://github.com/arookieofc)
+
 <p align="left">
-  <a href="https://github.com/arookieofc">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=arookieofc&show_icons=true&include_all_commits=true&custom_title=GitHub%20Stats&border_radius=12&bg_color=0E1223&border_color=334155&title_color=4ADE80&text_color=E2E8F0&icon_color=22C55E&ring_color=22C55E" />
-      <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=arookieofc&show_icons=true&include_all_commits=true&custom_title=GitHub%20Stats&border_radius=12&bg_color=F6FEF9&border_color=BBF7D0&title_color=15803D&text_color=1E293B&icon_color=16A34A&ring_color=16A34A" />
-      <img height="172" align="center" alt="arookieofc's GitHub Stats" src="https://github-stats-extended.vercel.app/api?username=arookieofc&show_icons=true&include_all_commits=true&custom_title=GitHub%20Stats&border_radius=12&bg_color=F6FEF9&border_color=BBF7D0&title_color=15803D&text_color=1E293B&icon_color=16A34A&ring_color=16A34A" />
-    </picture>
-  </a>&nbsp;&nbsp;<a href="https://github.com/arookieofc?tab=repositories">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=arookieofc&layout=compact&langs_count=8&card_width=350&size_weight=0.5&count_weight=0.5&hide=html,jupyter%20notebook,css&border_radius=12&bg_color=0E1223&border_color=334155&title_color=4ADE80&text_color=E2E8F0" />
-      <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=arookieofc&layout=compact&langs_count=8&card_width=350&size_weight=0.5&count_weight=0.5&hide=html,jupyter%20notebook,css&border_radius=12&bg_color=F6FEF9&border_color=BBF7D0&title_color=15803D&text_color=1E293B" />
-      <img height="172" align="center" alt="Most Used Languages" src="https://github-stats-extended.vercel.app/api/top-langs?username=arookieofc&layout=compact&langs_count=8&card_width=350&size_weight=0.5&count_weight=0.5&hide=html,jupyter%20notebook,css&border_radius=12&bg_color=F6FEF9&border_color=BBF7D0&title_color=15803D&text_color=1E293B" />
-    </picture>
-  </a>
+  <img src="./assets/scoreboard.svg" alt="GitHub Scoreboard" />
+  <img src="./assets/top-languages.svg" alt="Most Used Languages" />
 </p>
 
 ### Top Contributions
