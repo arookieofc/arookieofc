@@ -293,7 +293,7 @@ def render_svg(stats, grade, percentile):
     row_h = 25
     pad_top = 44
     height = pad_top + len(rows) * row_h + 14
-    width = 560
+    width = 620
 
     # 列位: 图标 26 | 标签 50 | 补充说明 168 | 数值右对齐 356（右侧留出徽章圆环）
     row_svg = []
@@ -304,7 +304,7 @@ def render_svg(stats, grade, percentile):
         parts.append(f'<text x="50" y="{text_y}" fill="{TEXT}" font-size="14">{label}</text>')
         if extra:
             parts.append(f'<text x="168" y="{text_y}" fill="{SUBTLE}" font-size="10.5">{extra}</text>')
-        parts.append(f'<text x="416" y="{text_y}" fill="{VALUE}" font-size="14" font-weight="600" text-anchor="end">{value}</text>')
+        parts.append(f'<text x="476" y="{text_y}" fill="{VALUE}" font-size="14" font-weight="600" text-anchor="end">{value}</text>')
         row_svg.append("".join(parts))
 
     ring_r = 46
