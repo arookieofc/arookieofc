@@ -8,7 +8,7 @@ GitHub Scoreboard 生成器
 
 环境变量:
   GITHUB_TOKEN  必填。Actions 内直接用 secrets.GITHUB_TOKEN 即可
-  GITHUB_USER   用户名，默认 arookieofc
+  GITHUB_USERS  逗号分隔的本人账号，默认 arookieofc,ely-xilian,arookieofc-ai（合并统计，逐账号标注占比）
   GITHUB_ORGS   逗号分隔的组织名；默认 unixwin
   OUTPUT_PATH   输出文件名，默认 assets/scoreboard.svg
 
@@ -25,7 +25,7 @@ import time
 import urllib.request
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-GITHUB_USER = os.environ.get("GITHUB_USER", "arookieofc")
+GITHUB_USERS = [u.strip() for u in os.environ.get("GITHUB_USERS", "arookieofc,ely-xilian,arookieofc-ai").split(",") if u.strip()]
 GITHUB_ORGS = [o.strip() for o in os.environ.get("GITHUB_ORGS", "unixwin").split(",") if o.strip()]
 OUTPUT_PATH = os.environ.get("OUTPUT_PATH", "assets/scoreboard.svg")
 
@@ -71,15 +71,9 @@ def org_alias(org):
 
 # ---------------------------------------------------------------- 数据抓取
 
-def fetch_data(token, user, orgs):
-    # 组织列表：没填就自动取用户所在组织
-    if not orgs:
-        data = graphql(token, f'{{ user(login: "{user}") {{ organizations(first: 10) {{ nodes {{ login }} }} }} }}')
-        if "errors" in data:
-            raise RuntimeError(f"GraphQL 查询失败: {json.dumps(data['errors'], ensure_ascii=False)}")
-        orgs = [n["login"] for n in data["data"]["user"]["organizations"]["nodes"]]
-
-    # 个人 + 协作仓库 star，组织仓库 star，一次 GraphQL 拿完
+def fetch_data(token, users, orgs):
+    """合并本人多个账号：仓库按 nameWithOwner 去重（own > org > collab），
+    commits/PRs/issues/followers 逐账号统计后相加，并保留每账号占比。"""
     org_repo_parts = ""
     for org in orgs:
         org_repo_parts += f'''
@@ -90,76 +84,85 @@ def fetch_data(token, user, orgs):
             nodes {{ stargazerCount nameWithOwner }}
           }}
         }}'''
-
-    query = f'''{{
-      viewer {{ login }}
-      user(login: "{user}") {{
-        followers {{ totalCount }}
-        contributionsCollection {{
-          totalPullRequestReviewContributions
-        }}
-        own: repositories(ownerAffiliations: OWNER, isFork: false, first: 100,
-                      orderBy: {{field: STARGAZERS, direction: DESC}}) {{
-          totalCount
-          nodes {{ stargazerCount }}
-        }}
-        collab: repositories(ownerAffiliations: COLLABORATOR, isFork: false, first: 100,
-                      orderBy: {{field: STARGAZERS, direction: DESC}}) {{
-          totalCount
-          nodes {{ stargazerCount nameWithOwner }}
-        }}
-      }}{org_repo_parts}
-    }}'''
-
-    data = graphql(token, query)
+    user_parts = ""
+    for i, user in enumerate(users):
+        user_parts += f'''
+        u{i}: user(login: "{user}") {{
+          login
+          followers {{ totalCount }}
+          contributionsCollection {{ totalPullRequestReviewContributions }}
+          own: repositories(ownerAffiliations: OWNER, isFork: false, first: 100,
+                        orderBy: {{field: STARGAZERS, direction: DESC}}) {{
+            totalCount
+            nodes {{ stargazerCount nameWithOwner }}
+          }}
+          collab: repositories(ownerAffiliations: COLLABORATOR, isFork: false, first: 100,
+                        orderBy: {{field: STARGAZERS, direction: DESC}}) {{
+            totalCount
+            nodes {{ stargazerCount nameWithOwner }}
+          }}
+        }}'''
+    data = graphql(token, "{" + user_parts + org_repo_parts + "}")
     if "errors" in data:
         raise RuntimeError(f"GraphQL 查询失败: {json.dumps(data['errors'], ensure_ascii=False)}")
     d = data["data"]
 
-    own_stars = sum(n["stargazerCount"] for n in d["user"]["own"]["nodes"])
-    own_repos = d["user"]["own"]["totalCount"]
+    # 仓库去重：同一仓库被多个账号 own/collab 或属于组织时只算一次
+    repo_cat = {}   # nameWithOwner -> (category, stars)
+    def add_repo(name, stars, cat):
+        rank = {"own": 0, "org": 1, "collab": 2}
+        if name not in repo_cat or rank[cat] < rank[repo_cat[name][0]]:
+            repo_cat[name] = (cat, stars)
 
-    org_stars = 0
-    org_repos = 0
     org_details = []
-    org_repo_names = set()
     for org in orgs:
         node = d.get(org_alias(org))
         if node is None:
-            continue  # 组织不存在或 token 无权限，跳过
-        s = sum(n["stargazerCount"] for n in node["repositories"]["nodes"])
-        c = node["repositories"]["totalCount"]
-        org_stars += s
-        org_repos += c
-        org_details.append((node["login"], c, s))
-        org_repo_names.update(n["nameWithOwner"] for n in node["repositories"]["nodes"])
+            continue
+        org_details.append((node["login"], node["repositories"]["totalCount"],
+                            sum(n["stargazerCount"] for n in node["repositories"]["nodes"])))
+        for n in node["repositories"]["nodes"]:
+            add_repo(n["nameWithOwner"], n["stargazerCount"], "org")
 
-    # 协作仓库：去掉已计入组织的（组织成员身份下两边会重叠）
-    collab_nodes = [n for n in d["user"]["collab"]["nodes"]
-                    if n["nameWithOwner"] not in org_repo_names]
-    collab_stars = sum(n["stargazerCount"] for n in collab_nodes)
-    top_collab = max(collab_nodes, key=lambda n: n["stargazerCount"]) if collab_nodes else None
+    per_account = []
+    for i, user in enumerate(users):
+        u = d[f"u{i}"]
+        for n in u["own"]["nodes"]:
+            add_repo(n["nameWithOwner"], n["stargazerCount"], "own")
+        for n in u["collab"]["nodes"]:
+            add_repo(n["nameWithOwner"], n["stargazerCount"], "collab")
+        per_account.append({
+            "login": user,
+            "commits": rest_search(token, f"commits?q=author:{user}"),
+            "prs": rest_search(token, f"issues?q=author:{user}+type:pr"),
+            "issues": rest_search(token, f"issues?q=author:{user}+type:issue"),
+            "followers": u["followers"]["totalCount"],
+            "reviews": u["contributionsCollection"]["totalPullRequestReviewContributions"],
+        })
 
-    followers = d["user"]["followers"]["totalCount"]
-    reviews = d["user"]["contributionsCollection"]["totalPullRequestReviewContributions"]
-
-    # 全历史 commits / PRs / issues（REST 搜索，token 覆盖私有内容）
-    total_commits = rest_search(token, f"commits?q=author:{user}")
-    total_prs = rest_search(token, f"issues?q=author:{user}+type:pr")
-    total_issues = rest_search(token, f"issues?q=author:{user}+type:issue")
+    stars = {"own": 0, "org": 0, "collab": 0}
+    repos = {"own": 0, "org": 0, "collab": 0}
+    collab_top = ("—", 0)
+    for name, (cat, st) in repo_cat.items():
+        stars[cat] += st
+        repos[cat] += 1
+        if cat == "collab" and st > collab_top[1]:
+            collab_top = (name, st)
+    stars["total"] = sum(stars.values())
 
     return {
-        "user": user,
+        "user": users[0],
+        "users": users,
+        "per_account": per_account,
         "orgs": org_details,
-        "stars": {"own": own_stars, "org": org_stars, "collab": collab_stars,
-                  "total": own_stars + org_stars + collab_stars},
-        "repos": {"own": own_repos, "org": org_repos, "collab": len(collab_nodes)},
-        "collab_top": (top_collab["nameWithOwner"], top_collab["stargazerCount"]) if top_collab else ("—", 0),
-        "commits": total_commits,
-        "prs": total_prs,
-        "issues": total_issues,
-        "reviews": reviews,
-        "followers": followers,
+        "stars": stars,
+        "repos": repos,
+        "collab_top": collab_top,
+        "commits": sum(a["commits"] for a in per_account),
+        "prs": sum(a["prs"] for a in per_account),
+        "issues": sum(a["issues"] for a in per_account),
+        "reviews": sum(a["reviews"] for a in per_account),
+        "followers": sum(a["followers"] for a in per_account),
     }
 
 
@@ -274,12 +277,15 @@ def render_svg(stats, grade, percentile):
     collab_extra = f'{top_name} · {fmt(top_stars)}' if top_stars else "—"
     s = stats["stars"]
 
+    def breakdown(key):
+        return " · ".join(f'{a["login"]} {fmt(a[key])}' for a in stats["per_account"])
     rows = [
         ("star", "Total Stars", fmt(s["total"]), f'own {fmt(s["own"])} · org {fmt(s["org"])} · collab {fmt(s["collab"])}'),
-        ("commit", "Total Commits", fmt(stats["commits"]), "all-time · incl. private"),
-        ("pr", "Total PRs", fmt(stats["prs"]), "all-time · incl. private"),
-        ("issue", "Total Issues", fmt(stats["issues"]), "all-time · incl. private"),
-        ("follower", "Followers", fmt(stats["followers"]), ""),
+        ("commit", "Total Commits", fmt(stats["commits"]), breakdown("commits")),
+        ("pr", "Total PRs", fmt(stats["prs"]), breakdown("prs")),
+        ("issue", "Total Issues", fmt(stats["issues"]), breakdown("issues")),
+        ("pr", "PR Reviews", fmt(stats["reviews"]), breakdown("reviews")),
+        ("follower", "Followers", fmt(stats["followers"]), breakdown("followers")),
         ("org", "Org Repos", fmt(stats["repos"]["org"]), esc(org_extra)),
         ("collab", "Collab Repos", fmt(stats["repos"]["collab"]), esc(collab_extra)),
     ]
@@ -287,7 +293,7 @@ def render_svg(stats, grade, percentile):
     row_h = 25
     pad_top = 44
     height = pad_top + len(rows) * row_h + 14
-    width = 500
+    width = 560
 
     # 列位: 图标 26 | 标签 50 | 补充说明 168 | 数值右对齐 356（右侧留出徽章圆环）
     row_svg = []
@@ -298,7 +304,7 @@ def render_svg(stats, grade, percentile):
         parts.append(f'<text x="50" y="{text_y}" fill="{TEXT}" font-size="14">{label}</text>')
         if extra:
             parts.append(f'<text x="168" y="{text_y}" fill="{SUBTLE}" font-size="10.5">{extra}</text>')
-        parts.append(f'<text x="356" y="{text_y}" fill="{VALUE}" font-size="14" font-weight="600" text-anchor="end">{value}</text>')
+        parts.append(f'<text x="416" y="{text_y}" fill="{VALUE}" font-size="14" font-weight="600" text-anchor="end">{value}</text>')
         row_svg.append("".join(parts))
 
     ring_r = 46
@@ -328,7 +334,7 @@ def main():
     if not GITHUB_TOKEN:
         raise SystemExit("缺少环境变量 GITHUB_TOKEN")
 
-    stats = fetch_data(GITHUB_TOKEN, GITHUB_USER, GITHUB_ORGS)
+    stats = fetch_data(GITHUB_TOKEN, GITHUB_USERS, GITHUB_ORGS)
     grade, percentile = calculate_rank(stats)
 
     svg = render_svg(stats, grade, percentile)

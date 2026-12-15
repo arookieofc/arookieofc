@@ -21,6 +21,8 @@ Building [unixwin](https://github.com/unixwin) — AI-native shells and native U
   <img src="./assets/top-languages.svg" alt="Most Used Languages" />
 </p>
 
+<sub>Scoreboard merges my three accounts (@arookieofc · @ely-xilian · @arookieofc-ai); the per-account breakdown is shown on the card, and stars are deduplicated by repository.</sub>
+
 ### Top Contributions
 
 <!-- CONTRIBUTIONS:START -->
