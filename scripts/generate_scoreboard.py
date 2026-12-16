@@ -21,7 +21,9 @@ GitHub Scoreboard 生成器
 import json
 import os
 import re
+import sys
 import time
+import urllib.error
 import urllib.request
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -36,9 +38,16 @@ REST_API = "https://api.github.com"
 # ---------------------------------------------------------------- HTTP helpers
 
 def http_json(url, token, payload=None, headers=None):
-    """GET/POST 一个 JSON，带自动重试（GitHub API 偶发 502）。"""
+    """GET/POST 一个 JSON，带自动重试。
+
+    403/429 时读响应体和限流头再决定等多久：GitHub 的 Search API
+    触发主/次级限流都返回 403，旧实现把响应体吞掉、1/2/4 秒盲重试，
+    日志里只剩一句 "HTTP Error 403: Forbidden"，既查不出原因，
+    短间隔重试还会把次级限流拖得更久。
+    """
     data = json.dumps(payload).encode() if payload is not None else None
-    for attempt in range(4):
+    rate_limit_retries = 0
+    for attempt in range(6):
         try:
             req = urllib.request.Request(url, data=data, method="POST" if data else "GET")
             req.add_header("Authorization", f"bearer {token}")
@@ -48,8 +57,41 @@ def http_json(url, token, payload=None, headers=None):
                 req.add_header(k, v)
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.loads(resp.read().decode())
+        except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="replace")
+            try:
+                message = json.loads(body).get("message", body)
+            except ValueError:
+                message = body
+            rate_limited = e.code in (403, 429) and (
+                "rate limit" in message.lower()
+                or e.headers.get("x-ratelimit-remaining") == "0"
+                or e.headers.get("retry-after") is not None
+            )
+            if not rate_limited and e.code < 500:
+                raise RuntimeError(f"GitHub API {e.code} {url}: {message}") from e
+            # 限流最多等 3 轮（每轮至多 60s），别把 job 的 5 分钟超时耗光
+            if attempt == 5 or (rate_limited and rate_limit_retries >= 3):
+                raise RuntimeError(f"GitHub API {e.code} {url}: {message}") from e
+            if rate_limited:
+                rate_limit_retries += 1
+                retry_after = e.headers.get("retry-after")
+                reset = e.headers.get("x-ratelimit-reset")
+                if retry_after:
+                    wait = float(retry_after)
+                elif e.headers.get("x-ratelimit-remaining") == "0" and reset:
+                    wait = max(1.0, float(reset) - time.time() + 1)
+                else:
+                    # 次级限流且没给 Retry-After：官方建议至少等一分钟再指数退避
+                    wait = 60.0 * (2 ** attempt)
+                wait = min(wait, 60.0)
+            else:
+                wait = 2 ** attempt
+            print(f"[scoreboard] {e.code} {message}，{wait:.0f}s 后重试 "
+                  f"({attempt + 1}/5): {url}", file=sys.stderr)
+            time.sleep(wait)
         except Exception:
-            if attempt == 3:
+            if attempt == 5:
                 raise
             time.sleep(2 ** attempt)
 
@@ -59,7 +101,12 @@ def graphql(token, query):
 
 
 def rest_search(token, query_string):
-    """GitHub 搜索接口，返回 total_count。带 token 时可覆盖私有仓库。"""
+    """GitHub 搜索接口，返回 total_count。带 token 时可覆盖私有仓库。
+
+    Search API 限流比普通接口紧得多（认证 30 次/分钟），连发容易撞
+    次级限流（403）；每次调用前停 2 秒，把速率压在限额内。
+    """
+    time.sleep(2)
     url = f"{REST_API}/search/{query_string}&per_page=1"
     result = http_json(url, token, headers={"Accept": "application/vnd.github+json"})
     return result.get("total_count", 0)
@@ -90,6 +137,8 @@ def fetch_data(token, users, orgs):
         u{i}: user(login: "{user}") {{
           login
           followers {{ totalCount }}
+          pullRequests {{ totalCount }}
+          issues {{ totalCount }}
           contributionsCollection {{ totalPullRequestReviewContributions }}
           own: repositories(ownerAffiliations: OWNER, isFork: false, first: 100,
                         orderBy: {{field: STARGAZERS, direction: DESC}}) {{
@@ -134,8 +183,11 @@ def fetch_data(token, users, orgs):
         per_account.append({
             "login": user,
             "commits": rest_search(token, f"commits?q=author:{user}"),
-            "prs": rest_search(token, f"issues?q=author:{user}+type:pr"),
-            "issues": rest_search(token, f"issues?q=author:{user}+type:issue"),
+            # PRs/issues 用 GraphQL totalCount（与 search/issues 的
+            # author:+type: 口径一致，2026-12-16 三账号实测数字相同），
+            # 少打 6 次 Search API，避开它最容易触发的 403 次级限流。
+            "prs": u["pullRequests"]["totalCount"],
+            "issues": u["issues"]["totalCount"],
             "followers": u["followers"]["totalCount"],
             "reviews": u["contributionsCollection"]["totalPullRequestReviewContributions"],
         })
