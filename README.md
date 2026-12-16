@@ -26,17 +26,17 @@ Scoreboard merges my three accounts (stars deduplicated by repository):
 <!-- ACCOUNTS:START -->
 | Account | Commits | PRs | Issues | PR Reviews | Followers |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [@arookieofc](https://github.com/arookieofc) | 4,999 | 41 | 0 | 1 | 0 |
+| [@arookieofc](https://github.com/arookieofc) | 5,230 | 54 | 0 | 1 | 0 |
 | [@arookieofc-dev](https://github.com/arookieofc-dev) | 3,598 | 721 | 21 | 89 | 19 |
-| [@arookieofc-ai](https://github.com/arookieofc-ai) | 281 | 102 | 16 | 870 | 0 |
-| **Total** | **8,878** | **864** | **37** | **960** | **19** |
+| [@arookieofc-ai](https://github.com/arookieofc-ai) | 312 | 102 | 16 | 870 | 0 |
+| **Total** | **9,140** | **877** | **37** | **960** | **19** |
 <!-- ACCOUNTS:END -->
 
 ### Top Contributions
 
 <!-- CONTRIBUTIONS:START -->
 <p align="left">
-  <a href="https://github.com/l0ng-ai/openidea"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/contrib-1-light.svg" /><img align="center" alt="l0ng-ai/openidea (215 commits)" src="./assets/contrib-1-light.svg" /></picture></a>
+  <a href="https://github.com/l0ng-ai/openidea"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/contrib-1-light.svg" /><img align="center" alt="l0ng-ai/openidea (216 commits)" src="./assets/contrib-1-light.svg" /></picture></a>
 </p>
 <p align="left">
   <a href="https://github.com/microsoft/coreutils"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/contrib-2-light.svg" /><img align="center" alt="microsoft/coreutils (3 commits)" src="./assets/contrib-2-light.svg" /></picture></a>
