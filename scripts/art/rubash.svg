@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="32" viewBox="0 0 40 32" shape-rendering="crispEdges">
+  <!-- Bash engine on a chip -->
+  <g fill="#73628e" stroke="#1a203c" stroke-width="1">
+    <path d="M10.5 10.5h-6v2h6m0 3h-6v2h6m0 3h-6v2h6M29.5 10.5h6v2h-6m0 3h6v2h-6m0 3h6v2h-6"/>
+    <path d="M13.5 7.5v-6h2v6m3 0v-6h2v6m3 0v-6h2v6M13.5 25.5v5h2v-5m3 0v5h2v-5m3 0v5h2v-5"/>
+  </g>
+  <path fill="#ffd686" d="M5 11h4v1H5zM5 16h4v1H5zM5 21h4v1H5zM31 11h4v1h-4zM31 16h4v1h-4zM31 21h4v1h-4zM14 2h1v4h-1zM19 2h1v4h-1zM24 2h1v4h-1zM14 26h1v4h-1zM19 26h1v4h-1zM24 26h1v4h-1z"/>
+  <path fill="#131d39" d="M10 5h20v1h1v1h1v18h-1v1h-1v1H10v-1H9v-1H8V7h1V6h1z"/>
+  <path fill="#544193" d="M10 6h20v1h1v17h-1v2H10v-2H9V7h1z"/>
+  <path fill="#9372dc" d="M10 6h19v1h1v16h-1v1H10v-1H9V7h1z"/>
+  <path fill="#ddc8ff" d="M10 6h19v1H10v15H9V7h1z"/>
+  <path fill="#332a61" d="M13 9h14v1h1v10h-1v1H13v-1h-1V10h1z"/>
+  <path fill="#161e3b" d="M13 10h14v1H13zM12 10h1v10h-1z"/>
+  <path fill="#75f4d4" d="M16 11h2v1h-1v3h-1v1h1v3h1v1h-2v-1h-1v-3h-1v-1h1v-3h1zM22 11h2v1h1v3h1v1h-1v3h-1v1h-2v-1h1v-3h1v-1h-1v-3h-1z"/>
+  <path fill="#ffffff" d="M11 8h1v1h-1zM27 22h1v1h-1z"/>
+  <path fill="#64ffd5" d="M12 22h4v1h-4zM18 22h1v1h-1z"/>
+</svg>

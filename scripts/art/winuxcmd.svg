@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="32" viewBox="0 0 40 32" shape-rendering="crispEdges">
+  <!-- Tool chest, driver and open-end wrench -->
+  <path fill="#1a263b" d="M11 17v-3H9v-3H7V8H5V4h1V3h3V2h2v2h1v2h2v3h1v2h2v4zM22 16v-3h2v-3h1V6h1V4h2V3h2V2h4v2h-1v1h-1v1h-1v2h1v1h2V8h1V7h1V6h2v5h-1v2h-2v1h-5v2h-1v2z"/>
+  <path fill="#ef9541" d="M7 4h3v1h1v2h2v3h1v1h-2v1h-2v-2H8V7H6V5h1z"/>
+  <path fill="#ffda66" d="M7 5h2v2h2v2H9V8H8V7H7z"/>
+  <path fill="#99adbe" d="M12 12h2v-1h1v2h1v3h-3v-2h-1zM23 16v-2h2v-3h1V6h1V5h2V4h2v1h-1v4h1v1h4V9h1V8h1v3h-1v1h-2v1h-5v2h-1v2z"/>
+  <path fill="#f0fcfa" d="M26 10V6h1V5h2V4h2v1h-2v1h-1v4zM31 10h4v1h-4z"/>
+  <path fill="#1a263b" d="M15 13V9h1V8h1V7h6v1h1v1h1v4h8v1h2v2h1v6h-1v6h-1v1H6v-1H5v-6H4v-6h1v-2h2v-1z"/>
+  <path fill="#778ba2" d="M16 13V9h1V8h6v1h1v4h-1v-3h-6v3z"/>
+  <path fill="#ffe49b" d="M17 8h5v1h-5z"/>
+  <path fill="#a73439" d="M7 14h26v1h1v1h1v5h-1v6H6v-6H5v-5h1v-1h1z"/>
+  <path fill="#f55e38" d="M7 14h22v1h2v1h1v4H5v-4h1v-1h1zM6 22h25v5H6z"/>
+  <path fill="#ff9b52" d="M7 14h22v1H7v1H6v-1h1zM5 16h26v1H5zM6 22h25v1H6z"/>
+  <path fill="#ffdd8f" d="M7 14h10v1H7zM6 16h4v1H6z"/>
+  <path fill="#1a263b" d="M4 20h32v1H4zM10 18h5v6h-5zM24 18h5v6h-5zM17 25h5v1h-5z"/>
+  <path fill="#ffcf5c" d="M11 19h3v4h-3zM25 19h3v4h-3z"/>
+  <path fill="#fff0bc" d="M11 19h2v2h-2zM25 19h2v2h-2z"/>
+  <path fill="#ac562d" d="M11 22h3v1h-3zM25 22h3v1h-3z"/>
+</svg>

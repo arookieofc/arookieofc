@@ -1,12 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="168" viewBox="0 0 500 168" role="img" aria-label="arookieofc most used languages">
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="212" viewBox="0 0 386 212" role="img" aria-label="Languages · 5 repos · by code size">
+  <title>Languages · 5 repos · by code size</title>
+  <style>
+    text { font: 15px 'Segoe UI', Ubuntu, sans-serif; fill: #d9e6f2; }
+    .heading, .num { font-family: Consolas, 'Liberation Mono', monospace; font-weight: bold; }
+    .heading { font-size: 20px; fill: #f5fafb; }
+    .num { font-size: 16px; text-anchor: end; fill: #79efcd; }
+    .note { font-size: 13px; fill: #afc8d9; }
+  </style>
+  <rect x="1" y="1" width="384" height="210" rx="12" fill="#0d2030" stroke="#254559"/>
+  <path transform="translate(21 17)" fill="#72ecca" d="M7 2h4L4 10l7 8H7l-7-8zM15 2h4l7 8-7 8h-4l7-8z"/>
+  <text class="heading" x="52" y="34">Languages</text>
+  <text class="note" text-anchor="end" x="364" y="33">5 repos · by code size</text>
+  <path d="M21 49h343" stroke="#2a4657"/>
   <defs>
-    <clipPath id="langbar"><rect x="30" y="52" width="440" height="8" rx="4"/></clipPath>
+    <clipPath id="langbar"><rect x="21" y="69" width="344" height="13" rx="6"/></clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="499" height="167" rx="4.5" fill="#0E1223" stroke="#22C55E" stroke-opacity="0.6"/>
-  <text x="30" y="32" fill="#4ADE80" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Most Used Languages</text>
-  <rect x="30" y="52" width="440" height="8" rx="4" fill="#1E293B"/>
+  <rect x="21" y="69" width="344" height="13" rx="6" fill="#364b60"/>
   <g clip-path="url(#langbar)">
-    <rect x="30.00" y="52" width="261.35" height="8" fill="#dea584"/><rect x="291.35" y="52" width="145.97" height="8" fill="#3178c6"/><rect x="437.33" y="52" width="16.40" height="8" fill="#f34b7d"/><rect x="453.72" y="52" width="8.74" height="8" fill="#3572A5"/><rect x="462.46" y="52" width="4.01" height="8" fill="#563d7c"/><rect x="466.47" y="52" width="3.53" height="8" fill="#89e051"/>
+    <rect x="21.00" y="69" width="196.13" height="13" fill="#dea584"/><rect x="217.13" y="69" width="120.09" height="13" fill="#64acff"/><rect x="337.22" y="69" width="12.11" height="13" fill="#f34b7d"/><rect x="349.33" y="69" width="6.47" height="13" fill="#ffd263"/><rect x="355.79" y="69" width="3.02" height="13" fill="#b397ec"/><rect x="358.81" y="69" width="2.60" height="13" fill="#89e051"/>
   </g>
-  <circle cx="30" cy="84" r="6" fill="#dea584"/><text x="44" y="88" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Rust 58.77%</text><circle cx="260" cy="84" r="6" fill="#3178c6"/><text x="274" y="88" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">TypeScript 32.82%</text><circle cx="30" cy="110" r="6" fill="#f34b7d"/><text x="44" y="114" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">C++ 3.69%</text><circle cx="260" cy="110" r="6" fill="#3572A5"/><text x="274" y="114" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Python 1.97%</text><circle cx="30" cy="136" r="6" fill="#563d7c"/><text x="44" y="140" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">CSS 0.90%</text><circle cx="260" cy="136" r="6" fill="#89e051"/><text x="274" y="140" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Shell 0.79%</text>
+  <rect x="21" y="105" width="10" height="10" rx="2" fill="#dea584"/><text x="39" y="115">Rust</text><text class="num" x="179" y="115">57.01%</text><rect x="207" y="105" width="10" height="10" rx="2" fill="#64acff"/><text x="225" y="115">TypeScript</text><text class="num" x="365" y="115">34.91%</text><rect x="21" y="141" width="10" height="10" rx="2" fill="#f34b7d"/><text x="39" y="151">C++</text><text class="num" x="179" y="151">3.52%</text><rect x="207" y="141" width="10" height="10" rx="2" fill="#ffd263"/><text x="225" y="151">Python</text><text class="num" x="365" y="151">1.88%</text><rect x="21" y="177" width="10" height="10" rx="2" fill="#b397ec"/><text x="39" y="187">CSS</text><text class="num" x="179" y="187">0.88%</text><rect x="207" y="177" width="10" height="10" rx="2" fill="#89e051"/><text x="225" y="187">Shell</text><text class="num" x="365" y="187">0.76%</text>
 </svg>

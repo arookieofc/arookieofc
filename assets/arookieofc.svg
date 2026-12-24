@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1000" height="216" viewBox="0 0 500 108" role="img" aria-labelledby="name scene">
+  <title id="name">arookieofc</title>
+  <desc id="scene">A terminal prompt at dusk. A golden ox looks across a mountain lake.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0d1b36"/>
+      <stop offset=".46" stop-color="#285878"/>
+      <stop offset=".7" stop-color="#7eadac"/>
+      <stop offset=".93" stop-color="#ffb783"/>
+      <stop offset="1" stop-color="#ffd897"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#549ca3"/>
+      <stop offset="1" stop-color="#0b2541"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#091526"/>
+      <stop offset=".29" stop-color="#091526"/>
+      <stop offset=".55" stop-color="#091526" stop-opacity=".55"/>
+      <stop offset=".7" stop-color="#091526" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="500" height="108" rx="6"/></clipPath>
+    <path id="spark" d="M0 -3h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+    <path id="fir" d="M0 0v-5h-6v-1h1v-2h2v-2h1v-1h-3v-1h1v-2h2v-2h1v-1h-2v-2h1v-2h1v-3h1v-3h1v3h1v3h1v2h1v2H2v1h1v2h2v2h1v1H3v1h1v2h2v2h1v1H1v5z"/>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <g shape-rendering="crispEdges">
+      <path fill="url(#sky)" d="M0 0h500v73H0z"/>
+      <g fill="#a4e9de">
+        <use xlink:href="#spark" x="230" y="20"/>
+        <use xlink:href="#spark" x="308" y="29"/>
+        <use xlink:href="#spark" x="398" y="13"/>
+        <use xlink:href="#spark" x="463" y="33"/>
+        <path d="M191 11h1v1h-1zM210 32h1v1h-1zM240 46h1v1h-1zM255 23h1v1h-1zM268 8h1v1h-1zM282 32h1v1h-1zM300 12h1v1h-1zM322 20h1v1h-1zM338 7h1v1h-1zM351 32h1v1h-1zM374 18h1v1h-1zM388 36h1v1h-1zM412 27h1v1h-1zM427 6h1v1h-1zM445 19h1v1h-1zM473 9h1v1h-1zM490 24h1v1h-1z"/>
+      </g>
+      <path fill="#aeece2" opacity=".4" d="M312 46h13v-2h14v2h5v1h-32zM255 39h17v-1h12v1h8v1h-37zM402 42h13v-2h19v2h10v1h-42zM377 47h15v1h-15z"/>
+      <circle cx="363" cy="58" r="23" fill="#ffba71" opacity=".14"/>
+      <circle cx="363" cy="58" r="17" fill="#ffbf73"/>
+      <path fill="#fff0ab" d="M346 58a17 17 0 0 1 34 0zM347 60h32v2h-32zM348 64h30v1h-30z"/>
+      <path fill="#ffd598" d="M306 54h23v-2h9v1h17v2h-49zM372 56h26v1h-26zM385 52h22v1h-22z"/>
+
+      <!-- Ridges on the far shore -->
+      <path fill="#417181" d="M168 71V45h94v8h19v-4h9v-3h5v-3h6v3h4v3h5v3h6v3h6v4h7v3h7v2h9v2h9v3h12v-2h7v-3h6v-2h7v-3h6v-3h6v-4h5v-3h4v-2h6v3h6v4h7v3h8v-5h14v-4h52v26H168z"/>
+      <path fill="#82afac" d="M288 50h4v-3h4v-3h5v3h3v3h4v2h-5v-2h-5v-2h-2v2h-4v2h-7v-2zM400 52h4v-3h4v-2h5v3h4v2h-6v-2h-3v2h-4v2h-6v-2z"/>
+      <path fill="#205064" d="M165 74V37h61v4h8v4h5v3h8v4h9v-3h8v-3h7v3h7v5h7v3h9v4h9v-2h8v3h11v3h10v3h12v3h42v-3h9v-3h8v-3h7v-2h9v-4h9v-3h10v-3h9v-4h15v-5h10v-5h28v38z"/>
+      <path fill="#12374c" d="M155 74V45h86v9h10v4h16v3h10v3h14v2h13v2h9v3h10v3zM379 73v-2h10v-1h7v-2h9v-2h7v-1h8v-2h28V49h52v24z"/>
+
+      <!-- The lake and broken reflections -->
+      <path fill="url(#lake)" d="M0 73h500v35H0z"/>
+      <path fill="#ffbd7b" d="M342 73h40v1h-40zM349 75h28v2h-28zM346 78h18v1h-18zM366 78h14v1h-14zM352 80h21v1h-21zM359 82h17v1h-17zM348 83h8v1h-8zM354 85h15v1h-15zM367 87h10v1h-10zM357 89h8v1h-8zM350 92h12v1h-12zM363 95h6v1h-6z"/>
+      <path fill="#fff2b7" d="M354 73h18v1h-18zM351 76h18v1h-18zM363 78h11v1h-11zM357 80h9v1h-9zM362 85h6v1h-6z"/>
+      <path fill="#8dc7be" d="M300 75h36v1h-36zM305 81h19v1h-19zM333 78h10v1h-10zM326 87h17v1h-17zM342 91h5v1h-5zM380 80h16v1h-16zM381 75h24v1h-24zM374 84h12v1h-12zM312 92h15v1h-15zM332 98h16v1h-16zM371 89h13v1h-13z"/>
+
+      <g fill="#0b2a3d">
+        <path d="M140 56h107v7h14v3h8v2h8v3h8v2h9v2h8v3h9v2H140z"/>
+        <use xlink:href="#fir" x="243" y="68"/>
+        <use xlink:href="#fir" transform="translate(256 70) scale(.8)"/>
+        <use xlink:href="#fir" transform="translate(266 72) scale(.55)"/>
+        <use xlink:href="#fir" transform="translate(275 73) scale(.67)"/>
+        <use xlink:href="#fir" transform="translate(282 77) scale(.44)"/>
+        <use xlink:href="#fir" transform="translate(290 77) scale(.34)"/>
+        <use xlink:href="#fir" transform="translate(296 77) scale(.28)"/>
+      </g>
+      <g fill="#081a2d">
+        <path d="M130 108V72h120v5h18v4h10v3h8v2h15v3h13v3h10v3h13v2h10v3h8v3h18v-4h5v-4h9v-4h7v-3h10v-3h16v-1h22v-3h12v-3h14v-3h32v33z"/>
+        <use xlink:href="#fir" transform="translate(220 82) scale(2.1)"/>
+        <use xlink:href="#fir" transform="translate(235 84) scale(1.25)"/>
+        <use xlink:href="#fir" transform="translate(253 84) scale(1.1)"/>
+        <use xlink:href="#fir" transform="translate(269 89) scale(.86)"/>
+        <use xlink:href="#fir" transform="translate(282 91) scale(.58)"/>
+        <use xlink:href="#fir" transform="translate(290 92) scale(.67)"/>
+        <use xlink:href="#fir" transform="translate(310 96) scale(.45)"/>
+        <use xlink:href="#fir" transform="translate(465 83) scale(1.18)"/>
+        <use xlink:href="#fir" transform="translate(485 85) scale(2.55)"/>
+        <use xlink:href="#fir" transform="translate(499 83) scale(1.72)"/>
+      </g>
+      <path fill="#29706f" d="M380 95h8v-4h6v-3h10v-3h16v-1h22v-3h12v-3h10v2h-7v3h-12v4h-17v-1h-6v2h-17v2h-10v3h-5v3h-10zM311 91h4v-2h2v4h8v1h6v2h-9v-2h-9z"/>
+      <path fill="#8fb99b" d="M394 87h5v-4h1v4h4v-3h3v-2h1v2h7v1h-10v2h-4v1h-7zM447 80h5v-3h1v3h6v1h-12z"/>
+
+      <!-- Ox -->
+      <g transform="translate(394 47) scale(1.5)">
+        <path fill="#211c2b" d="M2 3h2v3h3V5h7V4h2v3h-1v2h4V8h9v1h3v1h2v9h-2v5h-4v-4h-2v4h-4v-4h-3v5h-4v-5h-1v5H9v-6H4v-1H2v-5h2v-3H1V9H0V7h3V6H2z"/>
+        <path fill="#b65933" d="M11 10h10V9h7v1h2v1h1v11h-3v-5h-4v5h-2v-3h-5v4h-2v-5h-3v5h-2v-7h1zM32 11h1v6h1v3h-2z"/>
+        <path fill="#ed953d" d="M12 9h6v1h4V9h6v1h2v4h-1v2h-3v1h-9v-1h-3v-2h-2zM28 16h2v6h-2zM15 17h2v6h-2z"/>
+        <path fill="#ffd678" d="M12 9h7v1h-7zM20 9h8v1h-8zM28 10h2v1h-2z"/>
+        <path fill="#f5a649" d="M5 6h8v2h2v1h-1v5h-2v3H5v-1H3v-3h2zM1 8h3v1H1zM15 9h3v1h-3z"/>
+        <path fill="#ce6931" d="M11 10h3v4h-2v3H9v-3h2zM14 10h3v1h-3z"/>
+        <path fill="#211c2b" d="M1 1h2v2h1v1h2v3H3V6H2V5H1zM16 1h2v4h-1v2h-2v1h-4V5h3V4h1V3h1z"/>
+        <path fill="#fff0b0" d="M2 2h1v2h1v1h2v2H4V6H3V5H2zM16 2h1v3h-1v1h-1v1h-4V6h3V5h1V4h1z"/>
+        <path fill="#ffe797" d="M6 5h5v2H6z"/>
+        <path fill="#201d29" d="M6 10h1v2H6zM10 10h1v2h-1z"/>
+        <path fill="#ffd17b" d="M4 13h5v1h1v3H3v-3h1z"/>
+        <path fill="#592d33" d="M4 14h1v1H4zM7 14h1v1H7z"/>
+      </g>
+    </g>
+    <rect width="500" height="108" fill="url(#shade)"/>
+    <g font-family="Consolas, 'Liberation Mono', monospace">
+      <text x="24" y="28" font-size="12" fill="#c7ebea"><tspan fill="#60ebba">$</tspan> whoami</text>
+      <text x="22" y="65" font-size="32" font-weight="bold" textLength="174" lengthAdjust="spacingAndGlyphs" fill="#f6f7ef">arookieofc</text>
+      <path fill="#60ebba" d="M201 41h12v25h-12z"/>
+      <text x="24" y="88" font-size="12" fill="#83d7cb">Rust · Bash · Windows</text>
+    </g>
+  </g>
+</svg>

@@ -11,6 +11,7 @@ GitHub Scoreboard 生成器
   GITHUB_USERS  逗号分隔的本人账号，默认 arookieofc,arookieofc-dev,arookieofc-ai（合并统计，逐账号标注占比）
   GITHUB_ORGS   逗号分隔的组织名；默认 unixwin
   OUTPUT_PATH   输出文件名，默认 assets/scoreboard.svg
+  SUMMARY_PATH  主页统计卡片，默认与 OUTPUT_PATH 同目录的 github-stats.svg
 
 口径:
   own    个人 OWNER 非 fork 仓库 star
@@ -25,6 +26,11 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+if __package__:
+    from .update_readme import STATS_PATH, stat_card, update_stats_table
+else:
+    from update_readme import STATS_PATH, stat_card, update_stats_table
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 GITHUB_USERS = [u.strip() for u in os.environ.get("GITHUB_USERS", "arookieofc,arookieofc-dev,arookieofc-ai").split(",") if u.strip()]
@@ -378,23 +384,51 @@ def render_svg(stats, grade, percentile):
     return svg
 
 
-def update_readme_table(stats, path="README.md"):
-    """逐账号占比写在卡片外的 README 表格里，不塞进图片。"""
-    if not os.path.exists(path):
-        return
-    lines = ["| Account | Commits | PRs | Issues | PR Reviews | Followers |",
-             "| --- | ---: | ---: | ---: | ---: | ---: |"]
-    for a in stats["per_account"]:
-        lines.append(f'| [@{a["login"]}](https://github.com/{a["login"]}) | {a["commits"]:,} | {a["prs"]:,} | {a["issues"]:,} | {a["reviews"]:,} | {a["followers"]:,} |')
-    lines.append(f'| **Total** | **{stats["commits"]:,}** | **{stats["prs"]:,}** | **{stats["issues"]:,}** | **{stats["reviews"]:,}** | **{stats["followers"]:,}** |')
-    table = "\n".join(lines)
-    with open(path, encoding="utf-8") as f:
-        readme = f.read()
-    new = re.sub(r"(<!-- ACCOUNTS:START -->\n).*?(\n?<!-- ACCOUNTS:END -->)",
-                 lambda m: m.group(1) + table + "\n<!-- ACCOUNTS:END -->", readme, flags=re.S)
-    if new != readme:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(new)
+def render_summary(stats, grade):
+    """主页保留汇总指标，星数来源和估算方法在 STATS.md 展开。"""
+    rows = [
+        ("commit", "Commits", stats["commits"]),
+        ("pr", "Pull requests", stats["prs"]),
+        ("issue", "Issues", stats["issues"]),
+        ("pr", "Reviews · 12 mo", stats["reviews"]),
+        ("follower", "Followers", stats["followers"]),
+        ("star", "Stars incl. collabs", stats["stars"]["total"]),
+    ]
+    parts = []
+    for index, (kind, label, count) in enumerate(rows):
+        y = 73 + index * 24
+        parts.append(icon(kind, 21, y - 12, "#ffd28a" if kind == "star" else "#81bfcf"))
+        parts.append(f'<text x="45" y="{y}">{label}</text>')
+        parts.append(f'<text class="num" x="226" y="{y}">{fmt(count)}</text>')
+    parts.append(f"""
+  <g transform="translate(304 117)">
+    <circle r="43" fill="#143543" stroke="#51ceaf" stroke-dasharray="5 3" stroke-width="3"/>
+    <path fill="#ffd28a" d="M34-39h3v5h5v3h-5v5h-3v-5h-5v-3h5zM-45 20h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/>
+    <text class="heading" style="font-size:36px" y="12" text-anchor="middle">{grade}</text>
+    <text class="note" text-anchor="middle" y="68">Est. rank</text>
+  </g>""")
+    n = len(stats["per_account"])
+    return stat_card("GitHub stats", f"{n} account{'s' if n != 1 else ''}",
+                     "M0 11h5v9H0zM8 5h5v15H8zM16 0h5v20h-5z", "".join(parts))
+
+
+def update_account_table(stats, path=STATS_PATH):
+    """用短列名显示三个账号，方便在手机上对比活动数据。"""
+    labels = {"arookieofc": "Main", "arookieofc-dev": "Dev", "arookieofc-ai": "AI"}
+    accounts = stats["per_account"]
+    headers = []
+    for account in accounts:
+        login = account["login"]
+        headers.append(f"[{labels.get(login, login)}](https://github.com/{login})")
+    lines = [
+        "| Metric | " + " | ".join(headers) + " |",
+        "| :--- |" + " ---: |" * len(accounts),
+    ]
+    for metric in ("commits", "prs", "issues", "reviews", "followers"):
+        title = "PRs" if metric == "prs" else metric.title()
+        values = " | ".join(fmt(account[metric]) for account in accounts)
+        lines.append(f"| {title} | {values} |")
+    update_stats_table("Accounts", "\n".join(lines), path)
 
 
 # ---------------------------------------------------------------- main
@@ -410,7 +444,11 @@ def main():
     os.makedirs(os.path.dirname(OUTPUT_PATH) or ".", exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(svg)
-    update_readme_table(stats)
+    summary = os.environ.get("SUMMARY_PATH") or os.path.join(os.path.dirname(OUTPUT_PATH), "github-stats.svg")
+    os.makedirs(os.path.dirname(summary) or ".", exist_ok=True)
+    with open(summary, "w", encoding="utf-8") as f:
+        f.write(render_summary(stats, grade))
+    update_account_table(stats)
 
     print(f"[scoreboard] {OUTPUT_PATH} 生成完毕")
     print(json.dumps(

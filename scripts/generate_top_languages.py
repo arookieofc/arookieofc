@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Top Languages 卡片生成器：github-readme-stats compact 布局的深色卡片。
-顶部一条堆叠进度条，下方圆点 + 名称 + 占比两列图例。
+顶部一条堆叠进度条，下方色块 + 名称 + 占比两列图例。
 
 设计用于 GitHub Actions（也可本地运行），仅 Python 标准库。
 统计口径：unixwin 核心仓 + 协作者仓（openidea/coreutils）。
@@ -22,6 +22,11 @@ import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+if __package__:
+    from .update_readme import REPOS, stat_card
+else:
+    from update_readme import REPOS, stat_card
+
 
 USER = os.environ.get("GITHUB_USER", "arookieofc")
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,12 +37,12 @@ LANG_COLORS = {
     "C": "#555555",
     "Rust": "#dea584",
     "Java": "#b07219",
-    "Python": "#3572A5",
-    "TypeScript": "#3178c6",
+    "Python": "#ffd263",
+    "TypeScript": "#64acff",
     "JavaScript": "#f1e05a",
     "Vue": "#41b883",
     "HTML": "#e34c26",
-    "CSS": "#563d7c",
+    "CSS": "#b397ec",
     "Go": "#00ADD8",
     "Kotlin": "#A97BFF",
     "C#": "#178600",
@@ -50,13 +55,6 @@ LANG_COLORS = {
 }
 
 TOP_N = 6
-WIDTH = 500
-PAD = 30
-BG = "#0E1223"
-BORDER = "#22C55E"
-TITLE = "#4ADE80"
-TRACK = "#1E293B"
-LEGEND = "#E2E8F0"
 
 
 def token():
@@ -92,12 +90,6 @@ def request_json(url):
             raise
 
 
-REPOS = [
-    "unixwin/niubash", "unixwin/WinuxCmd", "unixwin/rubash",
-    "l0ng-ai/openidea", "microsoft/coreutils",
-]
-
-
 def collect_languages():
     languages = {}
     for full_name in REPOS:
@@ -111,48 +103,40 @@ def collect_languages():
 def render_svg(languages):
     total_all = sum(languages.values()) or 1
     top = sorted(languages.items(), key=lambda item: item[1], reverse=True)[:TOP_N]
-    top_total = sum(size for _, size in top) or 1
 
-    bar_x = PAD
-    bar_w = WIDTH - PAD * 2
-    bar_y = 52
-    bar_h = 8
+    bar_x, bar_w = 21, 344
+    bar_y, bar_h = 69, 13
 
-    # 堆叠进度条：圆角裁剪，方便首尾自然圆角
+    # 与图例使用同一个分母，未列出的语言保留为进度条底色。
     segs = []
     x = bar_x
     for name, size in top:
-        w = bar_w * size / top_total
+        w = bar_w * size / total_all
         segs.append(f'<rect x="{x:.2f}" y="{bar_y}" width="{w:.2f}" height="{bar_h}" fill="{LANG_COLORS.get(name, "#64748b")}"/>')
         x += w
 
     # 图例：两列
-    legend_y0 = 88
-    row_h = 26
-    col_x = [PAD, WIDTH // 2 + 10]
     legend = []
     for i, (name, size) in enumerate(top):
         pct = size / total_all * 100
-        cx = col_x[i % 2]
-        cy = legend_y0 + (i // 2) * row_h
+        cx = 21 + (i % 2) * 186
+        cy = 115 + (i // 2) * 36
         color = LANG_COLORS.get(name, "#64748b")
-        legend.append(f'<circle cx="{cx}" cy="{cy - 4}" r="6" fill="{color}"/>')
-        legend.append(f'<text x="{cx + 14}" y="{cy}" fill="{LEGEND}" font-family="Segoe UI, Arial, sans-serif" font-size="13">{escape(name)} {pct:.2f}%</text>')
+        legend.append(f'<rect x="{cx}" y="{cy - 10}" width="10" height="10" rx="2" fill="{color}"/>')
+        legend.append(f'<text x="{cx + 18}" y="{cy}">{escape(name)}</text>')
+        legend.append(f'<text class="num" x="{cx + 158}" y="{cy}">{pct:.2f}%</text>')
 
-    height = legend_y0 + ((len(top) + 1) // 2 - 1) * row_h + 28
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-label="{escape(USER)} most used languages">
+    body = f'''
   <defs>
-    <clipPath id="langbar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="{bar_h // 2}"/></clipPath>
+    <clipPath id="langbar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6"/></clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="4.5" fill="{BG}" stroke="{BORDER}" stroke-opacity="0.6"/>
-  <text x="{PAD}" y="32" fill="{TITLE}" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Most Used Languages</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="{bar_h // 2}" fill="{TRACK}"/>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6" fill="#364b60"/>
   <g clip-path="url(#langbar)">
     {"".join(segs)}
   </g>
-  {"".join(legend)}
-</svg>'''
+  {"".join(legend)}'''
+    return stat_card("Languages", f"{len(REPOS)} repos · by code size",
+                     "M7 2h4L4 10l7 8H7l-7-8zM15 2h4l7 8-7 8h-4l7-8z", body)
 
 
 def main():
