@@ -4,8 +4,8 @@
 
 | Metric | [Main](https://github.com/arookieofc) | [Dev](https://github.com/arookieofc-dev) | [AI](https://github.com/arookieofc-ai) |
 | :--- | ---: | ---: | ---: |
-| Commits | 5,849 | 3,596 | 377 |
-| PRs | 155 | 721 | 102 |
+| Commits | 5,861 | 3,596 | 381 |
+| PRs | 165 | 721 | 104 |
 | Issues | 1 | 21 | 16 |
 | Reviews | 185 | 89 | 870 |
 | Followers | 1 | 19 | 0 |
@@ -18,11 +18,11 @@ Reviews cover the past 12 months. Stars count each personal, unixwin or collabor
 
 | Repo | Stars | Forks | Commits |
 | :--- | ---: | ---: | ---: |
-| [niubash](https://github.com/unixwin/niubash) | 393 | 20 | 35 |
+| [niubash](https://github.com/unixwin/niubash) | 394 | 20 | 35 |
 | [WinuxCmd](https://github.com/unixwin/WinuxCmd) | 279 | 16 | 84 |
-| [rubash](https://github.com/unixwin/rubash) | 41 | 16 | 1,637 |
-| [openidea](https://github.com/l0ng-ai/openidea) | 17.2k | 1.7k | 219 |
-| [coreutils](https://github.com/microsoft/coreutils) | 5.5k | 123 | 3 |
+| [rubash](https://github.com/unixwin/rubash) | 43 | 16 | 1,637 |
+| [openidea](https://github.com/l0ng-ai/openidea) | 17.3k | 1.7k | 219 |
+| [coreutils](https://github.com/microsoft/coreutils) | 5.5k | 124 | 3 |
 
 Commits by [@arookieofc](https://github.com/arookieofc) · Languages by code size across these five repositories
 
